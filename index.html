@@ -93,6 +93,9 @@ details.help div{font-size:13px;color:var(--muted);line-height:1.6;background:#f
 .kpi.main b{color:var(--red);font-size:26px}
 .status{padding:8px 10px;border-radius:8px;margin-bottom:10px;font-size:13.5px}
 .status.okb{background:#eaf6ee;color:var(--ok)} .status.badb{background:#fdecee;color:var(--bad)}
+.status.crit{border:2px solid var(--bad);font-size:14px} .status.crit ul{margin:6px 0 0;padding-inline-start:20px} .status.crit a{color:var(--bad);font-weight:700}
+.group.gerr{border:2px solid var(--bad)!important;background:#fff7f8}
+.tk-toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:9999;background:#fdecee;color:#b3261e;border:2px solid #c8202f;border-radius:10px;padding:10px 16px;font-size:14.5px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.15);max-width:90vw}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{border:1px solid var(--line);padding:5px 6px;text-align:center}
 th{background:#f1f3f5;font-weight:600}
@@ -288,9 +291,9 @@ const TK_HANDOFF=(function(KEY){ let h=null; try{ const u=new URL(location.href)
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add(); }
 }catch(e){} return h; })('shaft');
 if(TK_HANDOFF&&TK_HANDOFF.state){ try{ localStorage.setItem('tiktin_iec_shaft2', JSON.stringify(TK_HANDOFF.state)); }catch(e){} }
-const VERSION = 'V16';
-document.getElementById('ver').textContent = 'גרסה ' + VERSION + ' · 04.11.2026';
-document.getElementById('ver2').textContent = 'גרסה ' + VERSION + ' · 04.11.2026';
+const VERSION = 'V17';
+document.getElementById('ver').textContent = 'גרסה ' + VERSION + ' · 02.12.2026';
+document.getElementById('ver2').textContent = 'גרסה ' + VERSION + ' · 02.12.2026';
 
 /* ---------- גודל טופס (ללא השפעה על הדפדפן) ---------- */
 (function(){
@@ -515,7 +518,7 @@ function compute(){
   const gf = Math.pow(1+num(S.growth)/100, Math.max(0,num(S.years)));
   const floors = [];
   for(let f=0; f<=N; f++) floors.push({f, n:0, p:0, g:null, subst:false});
-  const gErr = [];
+  const gErr = [], critical = [];
   S.groups.forEach((g,gi)=>{
     const a=Math.round(num(g.from,NaN)), b=Math.round(num(g.to,NaN));
     let err='';
@@ -530,9 +533,12 @@ function compute(){
         if(isFinite(a2)&&isFinite(b2)&&a2<=b&&b2>=a){ err='שגיאה: חפיפת קומות עם מקבץ '+(gj+1); break; }
       }
     }
+    const msgs=[]; if(err) msgs.push(err.replace(/^שגיאה: /,''));
     let n=0,p=0,subst=false;
-    g.types.forEach(t=>{ const c=Math.max(0,Math.round(num(t.count))); const d=demand(t.rooms,t.conn); n+=c; p+=c*d.p; if(c>0&&d.subst) subst=true; });
-    gErr[gi]={err,n,p};
+    g.types.forEach((t,ti)=>{ const c=Math.max(0,Math.round(num(t.count))); const d=demand(t.rooms,t.conn); n+=c; p+=c*d.p; if(c>0&&d.subst) subst=true;
+      if(c>0){ const lbl=g.types.length>1?` (סוג דירה ${ti+1})`:''; if(!t.rooms) msgs.push('חסר מספר חדרים'+lbl); else if(!t.conn) msgs.push('חסר גודל חיבור'+lbl); else if(!(d.p>0)) msgs.push('אין שיא ביקוש בטבלת חח״י'+lbl); } });
+    if(msgs.length) critical.push({g:gi, msg:msgs.join(' · ')});
+    gErr[gi]={err:msgs.length?'שגיאה קריטית: '+msgs.join(' · '):'',n,p,floorErr:!!err};
     if(err && !/^שגיאה: חפיפת/.test(err)) return;
     for(let f=Math.max(0,a); f<=Math.min(N,b); f++){ if(floors[f].g===null){ floors[f].n=n; floors[f].p=p; floors[f].g=gi; floors[f].subst=subst; } }
   });
@@ -554,13 +560,15 @@ function compute(){
     // trim: cables' top floor = last floor with apartments assigned to it
     cables.forEach(cb=>{ cb.k=coinc(cb.n,jordan); cb.kva=cb.n? cb.k*cb.p/0.95 : 0; cb.i=cur(cb.n,cb.p); cb.util=cb.i/limit;
       let top=cb.from; floors.forEach(fl=>{ if(assign[fl.f].no===cb.no && fl.n>0) top=fl.f; }); cb.top=top; });
+    // שגיאה קריטית בנתונים – לא מחשבים רוחב פיר
+    if(critical.length) return {key,limit,D,sp,wall,bend,spare,cables:[],assign,net:0,tot:0,raw:0,width:0,over:[],critical};
     const totalN = floors.reduce((s,f)=>s+f.n,0);
     const net = totalN>0 ? cables.length : 0;
     const tot = totalN>0 ? net + spare : 0;
     let raw = 0;
     if(totalN>0){ raw = Math.max(tot===1?40:(tot===2?60:0), tot*D + Math.max(tot-1,0)*sp + 2*wall + bend/2); }
     const width = raw? Math.ceil(raw/5-1e-9)*5 : 0;
-    return {key,limit,D,sp,wall,bend,spare,cables: totalN?cables:[],assign,net,tot,raw,width,over};
+    return {key,limit,D,sp,wall,bend,spare,cables: totalN?cables:[],assign,net,tot,raw,width,over,critical};
   };
   return {N,floors,gErr,gf,a95:alt('c95'),a240:alt('c240')};
 }
@@ -907,15 +915,16 @@ document.addEventListener('click',e=>{
 });
 
 function renderAlt(r,el,name,color){
-  const st = r.over.length ? `<div class="status badb">חריגה: בקומות ${r.over.join(', ')} הזרם של קומה בודדת עובר ${r.limit}A – כבל אחד לא מספיק לקומה. מומלץ כבל 240 או פיצול.</div>`
+  const st = r.critical.length ? `<div class="status badb crit"><b>⚠ שגיאה קריטית – רוחב הפיר לא חושב.</b> יש לתקן את הנתונים המסומנים באדום:<ul>${r.critical.map(c=>`<li><a href="#" data-goto="${c.g}" title="מעבר למקבץ ${c.g+1}">מקבץ ${c.g+1}</a>: ${esc(c.msg)}</li>`).join('')}</ul></div>`
+           : r.over.length ?`<div class="status badb">חריגה: בקומות ${r.over.join(', ')} הזרם של קומה בודדת עובר ${r.limit}A – כבל אחד לא מספיק לקומה. מומלץ כבל 240 או פיצול.</div>`
            : (r.tot? `<div class="status okb">תקין – כל הכבלים עד ${r.limit}A</div>` : `<div class="status">אין דירות לחישוב</div>`);
   el.innerHTML = `<h2><span class="num">${name==='95'?5:6}</span><span class="tag">${name}</span> חלופת כבל ${name} ממ״ר</h2>
    ${vizBlock(r,name)}
    <div class="kpis">
-     <div class="kpi main"><b>${r.width||0}</b><small>רוחב פיר מעוגל [ס״מ]</small></div>
-     <div class="kpi"><b>${r.net}</b><small>כבלים נטו</small></div>
-     <div class="kpi"><b>${r.spare}</b><small>כבלי ספר</small></div>
-     <div class="kpi"><b>${r.tot}</b><small>סה״כ כבלים</small></div>
+     <div class="kpi main"><b>${r.critical.length?'—':(r.width||0)}</b><small>רוחב פיר מעוגל [ס״מ]</small></div>
+     <div class="kpi"><b>${r.critical.length?'—':r.net}</b><small>כבלים נטו</small></div>
+     <div class="kpi"><b>${r.critical.length?'—':r.spare}</b><small>כבלי ספר</small></div>
+     <div class="kpi"><b>${r.critical.length?'—':r.tot}</b><small>סה״כ כבלים</small></div>
    </div>
    <div class="muted" style="margin-bottom:8px;${r.tot?'':'display:none'}">רוחב מחושב לפני עיגול: ${fmt(r.raw)} ס״מ = ${r.tot}×${fmt(r.D)} + ${Math.max(r.tot-1,0)}×${fmt(r.sp)} + 2×${fmt(r.wall)} + ${fmt(r.bend/2)}${r.tot<=2&&r.tot>0?' (מינימום '+(r.tot===1?40:60)+')':''}</div>
    ${st}
@@ -931,9 +940,14 @@ function recalc(){
   persist();
   const R=compute(); LAST=R;
   // group status
-  R.gErr.forEach((g,gi)=>{ const el=document.getElementById('gst'+gi); if(el) el.innerHTML = g.empty? '' : g.err? `<span class="bad">${g.err}</span>` : `<span class="ok">תקין</span> · ${g.n} דירות בקומה · ${fmt(g.p)} kVA`; });
-  S.groups.forEach((g,gi)=>g.types.forEach((t,ti)=>{ const el=document.getElementById(`sub${gi}_${ti}`); if(el){ const d=demand(t.rooms,t.conn); el.innerHTML = `<span title="שיא ביקוש לדירה לפי חח״י${d.subst?' – צירוף לא קיים בטבלה, נלקח מהשורה הקרובה':''}">(${fmt(d.p)} kVA${d.subst?' ✱':''})</span>`; } }));
+  R.gErr.forEach((g,gi)=>{ const el=document.getElementById('gst'+gi); if(el) el.innerHTML = g.empty? '' : g.err? `<span class="bad">${g.err}</span>` : `<span class="ok">תקין</span> · ${g.n} דירות בקומה · ${fmt(g.p)} kVA`;
+    const box=document.querySelector(`.group[data-g="${gi}"]`); if(box){ box.classList.toggle('gerr', !!g.err);
+      box.querySelectorAll('[data-gf]').forEach(inp=>{ inp.style.outline=g.floorErr?'2px solid #c8202f':''; inp.style.background=g.floorErr?'#fdecee':''; }); } });
+  S.groups.forEach((g,gi)=>g.types.forEach((t,ti)=>{ const el=document.getElementById(`sub${gi}_${ti}`); if(el){ const d=demand(t.rooms,t.conn); el.innerHTML = `<span title="שיא ביקוש לדירה לפי חח״י${d.subst?' – צירוף לא קיים בטבלה, נלקח מהשורה הקרובה':''}">(${fmt(d.p)} kVA${d.subst?' ✱':''})</span>`; }
+    const row=document.querySelector(`.group[data-g="${gi}"] .trow[data-t="${ti}"]`); if(row){ const cnt=Math.round(num(t.count))>0;
+      [['rooms',!t.rooms],['conn',!t.conn]].forEach(([f,bad])=>{ const s=row.querySelector(`[data-tf=${f}]`); if(s){ const on=cnt&&bad; s.style.outline=on?'2px solid #c8202f':''; s.style.background=on?'#fdecee':''; if(s.dataset.t0==null) s.dataset.t0=s.title; s.title=on?'חובה לבחור – בלי זה הדירות לא נכנסות לחישוב':s.dataset.t0; } }); } }));
   const tn=R.floors.reduce((s,f)=>s+f.n,0), tp=R.floors.reduce((s,f)=>s+f.p,0);
+  const crit=R.a95.critical.length>0; const cn=(a,f)=>crit?'–':a.assign[f.f].no, ci=(a,f)=>crit?'–':fmt(a.assign[f.f].i);
   document.getElementById('unitsTotal').textContent = tn; document.getElementById('kvaTotal').textContent = fmt(tp);
   document.getElementById('totals').innerHTML = `סה״כ ${tn} דירות · Σ שיא ביקוש ${fmt(tp)} kVA · מקדם גידול ${fmt(R.gf,3)}`;
   renderAlt(R.a95, document.getElementById('alt95'), '95', '#1f5fbf');
@@ -942,11 +956,23 @@ function recalc(){
   { const si=substItems(), el=document.getElementById('starNote'); el.style.display=si.length?'block':'none'; el.innerHTML='<b>דירות המסומנות ✱:</b><br>'+si.join('<br>'); }
   document.getElementById('floorTbl').innerHTML = `<thead><tr><th>קומה</th><th>מקבץ</th><th>דירות</th><th>Σ שיא ביקוש [kVA]</th><th>כבל 95</th><th>זרם מצטבר 95 [A]</th><th>כבל 240</th><th>זרם מצטבר 240 [A]</th></tr></thead><tbody>`+
     rows.map(f=>`<tr><td>${f.f===0?'0 (קרקע)':f.f}</td><td>${f.g===null?'–':f.g+1}</td><td>${f.n}${f.subst?' <span title="צירוף חדרים וגודל חיבור שאינו קיים בטבלת חח״י – שיא הביקוש נלקח מהשורה הקרובה בטבלה">✱</span>':''}</td><td>${fmt(f.p)}</td>
-      <td style="color:#1f5fbf;font-weight:600">${R.a95.assign[f.f].no}</td><td>${fmt(R.a95.assign[f.f].i)}</td>
-      <td style="color:#8a3ab9;font-weight:600">${R.a240.assign[f.f].no}</td><td>${fmt(R.a240.assign[f.f].i)}</td></tr>`).join('')+`</tbody>`;
+      <td style="color:#1f5fbf;font-weight:600">${cn(R.a95,f)}</td><td>${ci(R.a95,f)}</td>
+      <td style="color:#8a3ab9;font-weight:600">${cn(R.a240,f)}</td><td>${ci(R.a240,f)}</td></tr>`).join('')+`</tbody>`;
 }
 
 /* ---------- toolbar ---------- */
+/* שגיאות קריטיות: מעבר למקבץ השגוי, וחסימת ייצוא */
+function critBuildings(){ const out=[]; const keepS=S;
+  try{ PROJ.list.forEach((b,i)=>{ S=b; const R=compute(); if(R.a95.critical.length) out.push(bldName(b,i)); }); } finally { S=keepS; }
+  return out; }
+function toast(msg){ let t=document.querySelector('.tk-toast'); if(!t){ t=document.createElement('div'); t.className='tk-toast'; document.body.appendChild(t); }
+  t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>{ t.style.display='none'; },6000); }
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-goto]');
+  if(go){ e.preventDefault(); const box=document.querySelector(`.group[data-g="${go.dataset.goto}"]`); if(box){ box.scrollIntoView({behavior:'smooth',block:'center'}); const bad=box.querySelector('[style*="outline"]'); if(bad) setTimeout(()=>bad.focus({preventScroll:true}),400); } return; }
+  const ex=e.target.closest('#bPdf,#bDoc,#bXlsx');
+  if(ex){ const bl=critBuildings(); if(bl.length){ e.preventDefault(); e.stopImmediatePropagation(); toast('לא ניתן לייצא – יש שגיאה קריטית בנתונים ('+bl.join(', ')+'). יש לתקן את השדות המסומנים באדום.'); } }
+},true);
 function fullRender(){ S.project=PROJ.project; lockFixed(); renderTabs(); loadTop(); renderParams(); renderGroups(); enhance(document.getElementById('inputs')); recalc(); }
 document.getElementById('bReset').addEventListener('click',()=>{ if(!confirm('לאפס את כל השדות?')) return; S=emptyState(); PROJ={project:'',list:[S],active:0}; fullRender(); });
 const fname = ext => `פיר חחי - ${PROJ.project||'פרויקט'}${PROJ.list.length===1&&S.building?' - '+S.building:''}.${ext}`;
@@ -1000,7 +1026,7 @@ async function reportData(){
   return {R,tn,tp,img,an,r,col,pk:'c'+an,vo};
 }
 const spName = k => S.params[k].spMode==='2d' ? '2 × קוטר' : 'לפי חח״י';
-const statusTxt = r => !r.tot ? 'אין דירות' : (r.over.length ? 'חריגה בקומות '+r.over.join(', ') : 'תקין');
+const statusTxt = r => r.critical.length ? 'שגיאה קריטית – רוחב הפיר לא חושב' : !r.tot ? 'אין דירות' : (r.over.length ? 'חריגה בקומות '+r.over.join(', ') : 'תקין');
 
 /* ---------- shared report HTML (tables only – works in PDF and Word) ---------- */
 const RC = {red:'#c8202f', dark:'#1f2328', muted:'#5f6670', line:'#cfd4da', head:'#f3f4f6', c95:'#1f5fbf', c240:'#8a3ab9', soft:'#fff4ef'};
