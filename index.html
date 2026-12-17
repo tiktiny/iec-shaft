@@ -13,7 +13,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{
-  --red:#c8202f; --orange:#f07a24; --ink:#1f2328; --muted:#5f6670; --line:#d5d9de;
+  --red:#c8202f; --redfill:#d65863; --orange:#f07a24; --ink:#1f2328; --muted:#5f6670; --line:#d5d9de;
   --bg:#f4f5f7; --card:#ffffff; --ok:#1d7a3a; --bad:#c8202f; --c95:#1f5fbf; --c240:#8a3ab9;
   --h:40px;
   color-scheme: light;
@@ -43,20 +43,23 @@ header .fz .fzv{min-width:58px;justify-content:center}
 @media (max-width:1000px){.ihgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ihgrid{grid-template-columns:1fr}}
 .imphelp ul{margin:4px 0 0;padding-inline-start:18px}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary{background:var(--redfill);border-color:var(--redfill);color:#fff}
 .btn.small{height:32px;padding:0 10px;font-size:13px}
 main{padding:14px 16px;display:grid;grid-template-columns:minmax(380px,520px) 1fr;gap:14px;align-items:start}
 @media (max-width:1000px){main{grid-template-columns:1fr}}
 main>section,.alts>*,.two>*{min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .card h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.card h2 .num{background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.card h2 .num{background:var(--redfill);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
 .ro{height:var(--h);border:1px solid var(--line);border-radius:7px;background:#fff;display:flex;align-items:center;padding:0 10px;color:var(--ink);font-weight:600}
 .ro.hl{border-color:var(--red);color:var(--red)}
 .card h3{font-size:14px;margin:12px 0 8px}
 .grid{display:grid;gap:10px;align-items:end}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+input[data-gf]{direction:ltr;text-align:right}
+#belowCell .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.belowbtn{width:100%;height:var(--h);justify-content:center;font-weight:600}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:560px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
@@ -67,7 +70,7 @@ label.f > span.lbl{min-height:2.6em;display:flex;align-items:flex-end;line-heigh
 .fld input:focus,.fld select:focus{outline:2px solid #f3b38a;border-color:var(--orange)}
 .fld .x{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:0;border-radius:50%;background:#e9ecef;color:#555;font-size:13px;line-height:20px;text-align:center;cursor:pointer;padding:0}
 .fld select + .x{left:4px}
-.fld .x:hover{background:var(--red);color:#fff}
+.fld .x:hover{background:var(--redfill);color:#fff}
 details.help{margin-top:6px}
 details.help summary{cursor:pointer;color:var(--red);font-size:13px;list-style:none;display:inline-flex;align-items:center;gap:4px}
 details.help summary::before{content:"ⓘ";font-size:14px}
@@ -78,7 +81,7 @@ details.help div{font-size:13px;color:var(--muted);line-height:1.6;background:#f
 .trow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 36px;gap:8px;align-items:end;margin-bottom:6px}
 @media (max-width:560px){.trow{grid-template-columns:repeat(2,minmax(0,1fr))}.trow .del{justify-self:start}}
 .del{height:var(--h);width:36px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;color:var(--muted);font-size:16px}
-.del:hover{color:#fff;background:var(--red);border-color:var(--red)}
+.del:hover{color:#fff;background:var(--redfill);border-color:var(--redfill)}
 .ok{color:var(--ok)} .bad{color:var(--bad);font-weight:600}
 .alts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:1300px){.alts{grid-template-columns:1fr}}
@@ -108,7 +111,7 @@ th{background:#f1f3f5;font-weight:600}
 .vzhead img{height:42px}
 .vzhead b{font-size:18px;flex:1;min-width:200px}
 .vzbtns{display:flex;gap:8px;flex-wrap:wrap}
-.vzb.on{background:var(--red);color:#fff;border-color:var(--red)}
+.vzb.on{background:var(--redfill);color:#fff;border-color:var(--redfill)}
 .vzbody{flex:1;min-height:0;overflow:auto;padding:8px;background:#fff}
 .vzbody svg{display:block;margin:0 auto;height:100%;width:auto;max-width:100%}
 @media (max-width:800px){.vzbody svg{height:auto;width:100%}}
@@ -126,7 +129,7 @@ th{background:#f1f3f5;font-weight:600}
 .tab{height:38px;padding:0 14px;border:1px solid var(--line);border-bottom:3px solid transparent;background:#fff;border-radius:8px 8px 0 0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .tab.on{border-bottom-color:var(--red);font-weight:700;color:var(--red)}
 .tab .tx{border:0;background:#eee;border-radius:50%;width:18px;height:18px;font-size:11px;line-height:18px;padding:0;cursor:pointer;color:#555}
-.tab .tx:hover{background:var(--red);color:#fff}
+.tab .tx:hover{background:var(--redfill);color:#fff}
 .tab.add{color:var(--muted)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .dbox{background:#fff;border-radius:12px;padding:18px;max-width:900px;width:100%;max-height:90vh;overflow:auto}
@@ -156,6 +159,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 20px}
     <input type="file" id="fImport" accept=".pdf,.docx,.xlsx,.xlsm,.xls,.csv,.pptx" hidden>
     <button class="btn ibtn" id="bImpHelp" title="אילו קבצים אפשר לקלוט ואיך להכין אותם">ⓘ</button>
     <button class="btn" id="bReset" title="איפוס כל השדות">↺ איפוס טופס</button>
+    <button class="btn" id="bSample" title="מילוי הטופס בפרויקט לדוגמה, כדי ללמוד איך הוא עובד">📋 מילוי דוגמה</button>
   </div>
   <div class="tgrp">
     <button class="btn" id="bSave" title="שמירת הנתונים לקובץ במחשב">💾 שמירת טופס</button>
@@ -212,8 +216,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 20px}
       <label class="f"><span class="lbl">שם פרויקט</span><span class="fld"><input id="project" type="text" title="שם הפרויקט – יופיע בייצוא"></span></label>
       <label class="f"><span class="lbl">בניין</span><span class="fld"><input id="building" type="text" title="שם / מספר הבניין"></span></label>
     </div>
-    <div class="grid g2" style="margin-top:10px">
+    <div class="grid g3" style="margin-top:10px">
       <label class="f"><span class="lbl">מספר קומות מעל קומת קרקע</span><span class="fld"><input id="floors" type="text" inputmode="numeric" data-def="20" title="הקומה העליונה. קומת קרקע = 0"></span></label>
+      <div class="f" id="belowCell"></div>
       <label class="f"><span class="lbl">אזור בקעת הירדן והערבה</span><span class="fld"><select id="jordan" data-def="no" title="משנה את טבלת מקדמי ההתלכדות לפי מחשבון חח״י"><option value="no">לא</option><option value="yes">כן</option></select></span></label>
     </div>
     <div class="grid g2" style="margin-top:10px">
@@ -293,9 +298,9 @@ const TK_HANDOFF=(function(KEY){ let h=null; try{ const u=new URL(location.href)
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add(); }
 }catch(e){} return h; })('shaft');
 if(TK_HANDOFF&&TK_HANDOFF.state){ try{ localStorage.setItem('tiktin_iec_shaft2', JSON.stringify(TK_HANDOFF.state)); }catch(e){} }
-const VERSION = 'V18';
-document.getElementById('ver').textContent = 'גרסה ' + VERSION + ' · 16.12.2026';
-document.getElementById('ver2').textContent = 'גרסה ' + VERSION + ' · 16.12.2026';
+const VERSION = 'V19';
+document.getElementById('ver').textContent = 'גרסה ' + VERSION + ' · 17.12.2026';
+document.getElementById('ver2').textContent = 'גרסה ' + VERSION + ' · 17.12.2026';
 
 /* ---------- גודל טופס (ללא השפעה על הדפדפן) ---------- */
 (function(){
@@ -344,7 +349,7 @@ function demand(rooms, conn){
 }
 function substItems(){
   const out=[]; S.groups.forEach((g,gi)=>g.types.forEach(t=>{ const c=Math.round(num(t.count)); if(!(c>0)||!t.rooms||!t.conn) return; const d=demand(t.rooms,t.conn); if(!d.subst) return;
-    out.push(`✱ ${ROOM_LBL[t.rooms]} חד׳ עם חיבור ${CONN_LBL(t.conn)} – מקבץ ${gi+1}, קומות ${g.from}–${g.to}, ${c} דירות בקומה: צירוף שאינו קיים בטבלת חח״י, ולכן שיא הביקוש חושב לפי ${ROOM_LBL[d.src]} חד׳ ${CONN_LBL(t.conn)} = ${fmt(d.p)} kVA לדירה.`); }));
+    out.push(`✱ ${ROOM_LBL[t.rooms]} חד׳ עם חיבור ${CONN_LBL(t.conn)} – מקבץ ${gi+1}, קומות ${FLR(g.from,g.to)}, ${c} דירות בקומה: צירוף שאינו קיים בטבלת חח״י, ולכן שיא הביקוש חושב לפי ${ROOM_LBL[d.src]} חד׳ ${CONN_LBL(t.conn)} = ${fmt(d.p)} kVA לדירה.`); }));
   return out;
 }
 function defaultConn(rooms, area){
@@ -360,7 +365,7 @@ const DEF_PARAMS = {
   c240:{limit:315,d:5.3,spMode:'fixed',sp:16,wall:10,bend:79.5,spare:1}
 };
 function defaultState(){
-  return {project:'',building:'',floors:20,jordan:'no',growth:1,years:5,
+  return {project:'',building:'',floors:20,below:'',jordan:'no',growth:1,years:5,
     groups:[{from:1,to:20,types:[{count:4,rooms:'5',area:'',conn:'3x25',auto:true}]}],
     params:JSON.parse(JSON.stringify(DEF_PARAMS))};
 }
@@ -470,8 +475,8 @@ function renderGroups(){
       <div class="ghead">מקבץ ${gi+1} <span class="st" id="gst${gi}"></span><span style="flex:1"></span>
         <button class="btn small" data-act="delg" title="מחיקת המקבץ">מחיקה</button></div>
       <div class="grid g2" style="margin-bottom:8px">
-        <label class="f"><span class="lbl">מקומה</span>${fld(`<input data-gf="from" inputmode="numeric" value="${g.from}" title="קומה ראשונה במקבץ (קרקע = 0)">`)}</label>
-        <label class="f"><span class="lbl">עד קומה</span>${fld(`<input data-gf="to" inputmode="numeric" value="${g.to}" title="קומה אחרונה במקבץ">`)}</label>
+        <label class="f"><span class="lbl">מקומה</span>${fld(`<input data-gf="from" ${belowOf(S)?'':'inputmode="numeric"'} value="${g.from}" title="קומה ראשונה במקבץ (קרקע = 0, מתחת לכניסה: -1, -2 …)">`)}</label>
+        <label class="f"><span class="lbl">עד קומה</span>${fld(`<input data-gf="to" ${belowOf(S)?'':'inputmode="numeric"'} value="${g.to}" title="קומה אחרונה במקבץ">`)}</label>
       </div>
       ${g.types.map((t,ti)=>`
       <div class="trow" data-t="${ti}">
@@ -507,19 +512,24 @@ function renderGroups(){
   enhance(box);
 }
 document.getElementById('addGroup').addEventListener('click',()=>{
-  const last=S.groups[S.groups.length-1]; const st = last? num(last.to)+1 : 0;
+  const last=S.groups[S.groups.length-1]; const st = last? num(last.to)+1 : -belowOf(S);
   S.groups.push({from:st,to:Math.max(st,num(S.floors)),types:[{count:'',rooms:'5',area:'',conn:'3x25',auto:true}]});
   renderGroups(); recalc();
 });
 
 /* ---------- calculation ---------- */
 const AMP_PER_KVA = 1000/(Math.sqrt(3)*400);
+/* קומות מגורים מתחת לכניסה הקובעת: מינוס 1, מינוס 2 … */
+const belowOf = b => Math.max(0, Math.min(9, Math.round(num(b&&b.below, 0))));
+const FL = f => { const n=num(f,NaN); return isFinite(n)&&n<0 ? 'מינוס '+(-n) : String(f); };
+const FLR = (a,z) => String(a)===String(z) ? FL(a) : (num(a)<0||num(z)<0 ? FL(a)+' עד '+FL(z) : a+'–'+z);
+const FLT = f => f===0 ? '0 (קרקע)' : (f<0 ? 'מינוס '+(-f) : f);
 function compute(){
-  const N = Math.max(0, Math.min(150, Math.round(num(S.floors))));
+  const N = Math.max(0, Math.min(150, Math.round(num(S.floors)))), B = belowOf(S);
   const jordan = S.jordan==='yes';
   const gf = Math.pow(1+num(S.growth)/100, Math.max(0,num(S.years)));
   const floors = [];
-  for(let f=0; f<=N; f++) floors.push({f, n:0, p:0, g:null, subst:false});
+  for(let f=-B; f<=N; f++) floors.push({f, n:0, p:0, g:null, subst:false});
   const gErr = [], critical = [];
   S.groups.forEach((g,gi)=>{
     const a=Math.round(num(g.from,NaN)), b=Math.round(num(g.to,NaN));
@@ -527,7 +537,7 @@ function compute(){
     if(String(g.from).trim()===''&&String(g.to).trim()===''){ gErr[gi]={err:'',n:0,p:0,empty:true}; return; }
     if(!isFinite(a)||!isFinite(b)) err='חסרות קומות';
     else if(a>b) err='שגיאה: התחלה אחרי סיום';
-    else if(a<0) err='שגיאה: מתחת לקרקע';
+    else if(a<-B) err=B?`שגיאה: מתחת לקומה מינוס ${B}`:'שגיאה: מתחת לקרקע – יש ללחוץ "דירות מתחת לכניסה הקובעת"';
     else if(b>N) err='שגיאה: מעל מספר הקומות';
     else {
       for(let gj=0; gj<S.groups.length; gj++){ if(gj===gi) continue;
@@ -542,13 +552,13 @@ function compute(){
     if(msgs.length) critical.push({g:gi, msg:msgs.join(' · ')});
     gErr[gi]={err:msgs.length?'שגיאה קריטית: '+msgs.join(' · '):'',n,p,floorErr:!!err};
     if(err && !/^שגיאה: חפיפת/.test(err)) return;
-    for(let f=Math.max(0,a); f<=Math.min(N,b); f++){ if(floors[f].g===null){ floors[f].n=n; floors[f].p=p; floors[f].g=gi; floors[f].subst=subst; } }
+    for(let f=Math.max(-B,a); f<=Math.min(N,b); f++){ const x=floors[f+B]; if(x.g===null){ x.n=n; x.p=p; x.g=gi; x.subst=subst; } }
   });
   const cur = (n,p)=> n>0 ? coinc(n,jordan)*p/0.95*AMP_PER_KVA*gf : 0;
   const alt = (key)=>{
     const P=S.params[key];
     const limit=num(P.limit,1e9), D=num(P.d), sp = P.spMode==='2d'? 2*D : num(P.sp), wall=num(P.wall), bend=num(P.bend), spare=Math.max(0,Math.round(num(P.spare)));
-    const cables=[]; let c=null; const assign=[]; let over=[];
+    const cables=[]; let c=null; const assign={}; let over=[];
     floors.forEach(fl=>{
       if(!c){ c={no:1,from:fl.f,to:fl.f,n:0,p:0}; cables.push(c); }
       const tn=c.n+fl.n, tp=c.p+fl.p;
@@ -572,7 +582,7 @@ function compute(){
     const width = raw? Math.ceil(raw/5-1e-9)*5 : 0;
     return {key,limit,D,sp,wall,bend,spare,cables: totalN?cables:[],assign,net,tot,raw,width,over,critical};
   };
-  return {N,floors,gErr,gf,a95:alt('c95'),a240:alt('c240')};
+  return {N,B,floors,gErr,gf,a95:alt('c95'),a240:alt('c240')};
 }
 
 /* ---------- drawings ---------- */
@@ -606,22 +616,23 @@ function planSVG(r,color){
   s+=`</svg>`;
   return s;
 }
-function elevSVG(r,color,N){
+function elevSVG(r,color,N,B=0){
   if(!r.tot) return '';
-  const rowH = N>60?12:(N>30?16:20), left=54, colW=Math.max(22,Math.min(40, 360/r.tot));
-  const rows=N+2; const h=rows*rowH+40, w=left+r.tot*colW+20;
+  const BS=-B-1;   // מרתף – מתחת לקומות הדירות שמתחת לכניסה
+  const rowH = N+B>60?12:(N+B>30?16:20), left=54, colW=Math.max(22,Math.min(40, 360/r.tot));
+  const rows=N+B+2; const h=rows*rowH+40, w=left+r.tot*colW+20;
   const y=f=> 20 + (N - f)*rowH + rowH/2; // f=-1 basement
   let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Arial" font-size="11" direction="ltr">`;
   s+=`<text x="${left-8}" y="12" text-anchor="end" fill="#888">קומה</text>`;
-  for(let f=N; f>=-1; f--){
+  for(let f=N; f>=BS; f--){
     const yy=y(f);
     s+=`<line x1="${left-4}" y1="${yy+rowH/2}" x2="${w-10}" y2="${yy+rowH/2}" stroke="#eee"/>`;
-    if(rowH>=14 || f%2===0 || f===-1) s+=`<text x="${left-8}" y="${yy+4}" text-anchor="end" fill="#444">${f===-1?'מרתף':(f===0?'קרקע':f)}</text>`;
+    if(rowH>=14 || f%2===0 || f===BS) s+=`<text x="${left-8}" y="${yy+4}" text-anchor="end" fill="#444">${f===BS?'מרתף':(f===0?'קרקע':f)}</text>`;
   }
   for(let i=0;i<r.tot;i++){
     const x=left+colW*i+colW/2, spare=i>=r.net;
     const top = spare? N : r.cables[i].top;
-    s+=`<line x1="${x}" y1="${y(-1)}" x2="${x}" y2="${y(top)}" stroke="${color}" stroke-width="${spare?2:3}" ${spare?'stroke-dasharray="5 4" opacity=".6"':''}/>`;
+    s+=`<line x1="${x}" y1="${y(BS)}" x2="${x}" y2="${y(top)}" stroke="${color}" stroke-width="${spare?2:3}" ${spare?'stroke-dasharray="5 4" opacity=".6"':''}/>`;
     s+=`<text x="${x}" y="${y(top)-8}" text-anchor="middle" fill="${color}" font-weight="bold">${spare?'ס':i+1}</text>`;
     if(!spare){ const cb=r.cables[i]; for(let f=cb.from; f<=cb.top; f++){ if(r.assign[f] && r.assign[f].no===cb.no) s+=`<circle cx="${x}" cy="${y(f)}" r="3" fill="${color}"/>`; } }
   }
@@ -932,7 +943,7 @@ function renderAlt(r,el,name,color){
    ${st}
    <div class="two" style="${r.tot?'':'display:none'}">
      <div><div class="muted">חתך פיר (מבט על)</div><div class="svgbox plan">${planSVG(r,color)}</div></div>
-     <div><div class="muted">חתך אנכי – כבלים לפי קומות</div><div class="svgbox elev">${elevSVG(r,color,LAST.N)}</div></div>
+     <div><div class="muted">חתך אנכי – כבלים לפי קומות</div><div class="svgbox elev">${elevSVG(r,color,LAST.N,LAST.B)}</div></div>
    </div>
    <div class="tblwrap"><table><thead><tr><th>כבל</th><th>קומות</th><th>דירות</th><th>מקדם התלכדות</th><th>הספק [kVA]</th><th>זרם [A]</th><th>ניצול</th></tr></thead><tbody>
    ${r.cables.map(c=>`<tr><td>${c.no}</td><td>${c.from}–${c.to}</td><td>${c.n}</td><td>${fmt(c.k,2)}</td><td>${fmt(c.kva)}</td><td>${fmt(c.i)}</td><td class="${c.util>1?'bad':''}">${Math.round(c.util*100)}%</td></tr>`).join('')}
@@ -957,7 +968,7 @@ function recalc(){
   const rows=[...R.floors].reverse();
   { const si=substItems(), el=document.getElementById('starNote'); el.style.display=si.length?'block':'none'; el.innerHTML='<b>דירות המסומנות ✱:</b><br>'+si.join('<br>'); }
   document.getElementById('floorTbl').innerHTML = `<thead><tr><th>קומה</th><th>מקבץ</th><th>דירות</th><th>Σ שיא ביקוש [kVA]</th><th>כבל 95</th><th>זרם מצטבר 95 [A]</th><th>כבל 240</th><th>זרם מצטבר 240 [A]</th></tr></thead><tbody>`+
-    rows.map(f=>`<tr><td>${f.f===0?'0 (קרקע)':f.f}</td><td>${f.g===null?'–':f.g+1}</td><td>${f.n}${f.subst?' <span title="צירוף חדרים וגודל חיבור שאינו קיים בטבלת חח״י – שיא הביקוש נלקח מהשורה הקרובה בטבלה">✱</span>':''}</td><td>${fmt(f.p)}</td>
+    rows.map(f=>`<tr><td>${FLT(f.f)}</td><td>${f.g===null?'–':f.g+1}</td><td>${f.n}${f.subst?' <span title="צירוף חדרים וגודל חיבור שאינו קיים בטבלת חח״י – שיא הביקוש נלקח מהשורה הקרובה בטבלה">✱</span>':''}</td><td>${fmt(f.p)}</td>
       <td style="color:#1f5fbf;font-weight:600">${cn(R.a95,f)}</td><td>${ci(R.a95,f)}</td>
       <td style="color:#8a3ab9;font-weight:600">${cn(R.a240,f)}</td><td>${ci(R.a240,f)}</td></tr>`).join('')+`</tbody>`;
 }
@@ -975,8 +986,26 @@ document.addEventListener('click',e=>{
   const ex=e.target.closest('#bPdf,#bDoc,#bXlsx');
   if(ex){ const bl=critBuildings(); if(bl.length){ e.preventDefault(); e.stopImmediatePropagation(); toast('לא ניתן לייצא – יש שגיאה קריטית בנתונים ('+bl.join(', ')+'). יש לתקן את השדות המסומנים באדום.'); } }
 },true);
-function fullRender(){ S.project=PROJ.project; lockFixed(); renderTabs(); loadTop(); renderParams(); renderGroups(); enhance(document.getElementById('inputs')); recalc(); }
+function renderBelow(){
+  const c=document.getElementById('belowCell'); if(!c) return; const B=belowOf(S);
+  if(!B){ c.innerHTML=`<span class="lbl">קומות מתחת לכניסה</span><button type="button" class="btn belowbtn" id="belowOn" title="בבניין יש דירות בקומות מתחת לכניסה הקובעת – לחיצה מאפשרת להגדיר כמה קומות (מינוס 1, מינוס 2 …)">＋ דירות מתחת לכניסה הקובעת</button>`;
+    c.querySelector('#belowOn').addEventListener('click',()=>{ S.below='1'; renderBelow(); renderGroups(); recalc(); const el=document.getElementById('below'); if(el){ el.focus(); el.select(); } }); return; }
+  const lb=n=>`קומות מתחת לכניסה (מינוס 1${n>1?`–${n}`:''})`;
+  c.innerHTML=`<span class="lbl">${lb(B)}</span>${fld(`<input id="below" type="text" inputmode="numeric" value="${B}" title="כמה קומות דירות יש מתחת לכניסה הקובעת. הקומות נקראות מינוס 1, מינוס 2 … ריק – אין דירות מתחת לכניסה">`)}`;
+  const el=c.querySelector('#below'), h=()=>{ S.below=el.value.replace(/[^\d]/g,''); if(!belowOf(S)) renderBelow(); else c.querySelector('.lbl').textContent=lb(belowOf(S)); renderGroups(); recalc(); };
+  el.addEventListener('input',h); el.addEventListener('change',h);
+  enhance(c);
+}
+function fullRender(){ S.project=PROJ.project; lockFixed(); renderTabs(); loadTop(); renderBelow(); renderParams(); renderGroups(); enhance(document.getElementById('inputs')); recalc(); }
 document.getElementById('bReset').addEventListener('click',()=>{ if(!confirm('לאפס את כל השדות?')) return; S=emptyState(); PROJ={project:'',list:[S],active:0}; fullRender(); });
+/* מילוי דוגמה – בניין לדוגמה עם קומת דירות מתחת לכניסה */
+document.getElementById('bSample').addEventListener('click',()=>{
+  const has=PROJ.list.some(b=>b.groups.some(g=>g.types.some(t=>num(t.count)>0)));
+  if(has && !confirm('מילוי הדוגמה יחליף את הנתונים שבטופס. להמשיך?')) return;
+  const T=(count,rooms,conn)=>({count,rooms,area:'',conn,auto:false});
+  const A=defaultState(); Object.assign(A,{project:'פרויקט לדוגמה',building:'בניין A',floors:16,below:'1',groups:[{from:-1,to:-1,types:[T(2,'4','3x40')]},{from:0,to:15,types:[T(3,'4','3x25'),T(1,'5','3x25')]},{from:16,to:16,types:[T(2,'6','3x40')]}]});
+  PROJ={project:'פרויקט לדוגמה',list:[A],active:0}; S=A; fullRender(); toast('הטופס מולא בפרויקט לדוגמה');
+});
 const fname = ext => `פיר חחי - ${PROJ.project||'פרויקט'}${PROJ.list.length===1&&S.building?' - '+S.building:''}.${ext}`;
 function download(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); }
 document.getElementById('bSave').addEventListener('click',()=>download(new Blob([JSON.stringify(PROJ,null,1)],{type:'application/json'}), fname('json')));
@@ -985,7 +1014,7 @@ document.getElementById('fLoad').addEventListener('change',e=>{ const f=e.target
 
 function reportRows(){
   const R=LAST, out={};
-  out.summary=[['חישוב רוחב פיר חח״י – '+VERSION],['פרויקט',S.project],['בניין',S.building],['קומות מעל קרקע',R.N],['סה״כ דירות',R.floors.reduce((s,f)=>s+f.n,0)],['גידול שנתי %',S.growth],['שנות חישוב',S.years],[],
+  out.summary=[['חישוב רוחב פיר חח״י – '+VERSION],['פרויקט',S.project],['בניין',S.building],['קומות מעל קרקע',R.N],...(R.B?[['קומות מגורים מתחת לכניסה',R.B]]:[]),['סה״כ דירות',R.floors.reduce((s,f)=>s+f.n,0)],['גידול שנתי %',S.growth],['שנות חישוב',S.years],[],
     ['','כבל 95','כבל 240'],
     ['זרם מרבי לכבל [A]',R.a95.limit,R.a240.limit],['כבלים נטו',R.a95.net,R.a240.net],['כבלי ספר',R.a95.spare,R.a240.spare],['סה״כ כבלים',R.a95.tot,R.a240.tot],
     ['קוטר [ס״מ]',R.a95.D,R.a240.D],['מרווח [ס״מ]',R.a95.sp,R.a240.sp],['מרחק לקיר [ס״מ]',R.a95.wall,R.a240.wall],['רדיוס כיפוף [ס״מ]',R.a95.bend,R.a240.bend],
@@ -1022,7 +1051,7 @@ async function reportData(){
   const img = {
     logo: {src: document.querySelector('header img').src, w:259, h:112},
     plan: await svgToPng(svgFromString(planSVG(r,col)),2),
-    elev: await svgToPng(svgFromString(elevSVG(r,col,R.N)),2),
+    elev: await svgToPng(svgFromString(elevSVG(r,col,R.N,R.B)),2),
     viz: vo ? await svgToPng(svgFromString(drawShaftNiche(vo)),1.6) : null
   };
   return {R,tn,tp,img,an,r,col,pk:'c'+an,vo};
@@ -1066,9 +1095,9 @@ function reportContent(d){
   const cabHead=['כבל','קומות','דירות','מקדם התלכדות','הספק [kVA]','זרם [A]','ניצול'];
   const cab=r=>r.cables.map(c=>[c.no,`${c.from}–${c.to}`,c.n,fmt(c.k,2),fmt(c.kva),fmt(c.i),Math.round(c.util*100)+'%']);
   const gHead=['מקבץ','קומות','דירות בקומה','חדרים','שטח [מ״ר]','גודל חיבור','שיא ביקוש לדירה [kVA]'];
-  const groups=[]; S.groups.forEach((g,gi)=>g.types.forEach(t=>{ if(!t.count&&!t.rooms) return; const dm=demand(t.rooms,t.conn); groups.push([gi+1,`${g.from}–${g.to}`,t.count||0,t.rooms?ROOM_LBL[t.rooms]:'–',t.area||'–',t.conn?CONN_LBL(t.conn):'–',fmt(dm.p)+(dm.subst?' ✱':'')]); }));
+  const groups=[]; S.groups.forEach((g,gi)=>g.types.forEach(t=>{ if(!t.count&&!t.rooms) return; const dm=demand(t.rooms,t.conn); groups.push([gi+1,FLR(g.from,g.to),t.count||0,t.rooms?ROOM_LBL[t.rooms]:'–',t.area||'–',t.conn?CONN_LBL(t.conn):'–',fmt(dm.p)+(dm.subst?' ✱':'')]); }));
   const fHead=['קומה','מקבץ','דירות','Σ שיא ביקוש [kVA]',`כבל ${an}`,`זרם מצטבר ${an} [A]`];
-  const floors=[...R.floors].reverse().map(f=>[f.f===0?'0 (קרקע)':f.f,f.g===null?'–':f.g+1,f.n+(f.subst&&f.n?' ✱':''),fmt(f.p),A.assign[f.f].no,fmt(A.assign[f.f].i)]);
+  const floors=[...R.floors].reverse().map(f=>[FLT(f.f),f.g===null?'–':f.g+1,f.n+(f.subst&&f.n?' ✱':''),fmt(f.p),A.assign[f.f].no,fmt(A.assign[f.f].i)]);
   const anySubst=substItems().length>0;
   const method=[
     ['עומס לכבל',' – לפי מחשבון העומסים של חח״י (נוהל 733-006-004-010): הספק [kVA] = מקדם התלכדות (לפי מס׳ הדירות על הכבל) × Σ שיא ביקוש דירתי ÷ 0.95.'],
@@ -1259,7 +1288,7 @@ document.getElementById('bXlsx').addEventListener('click',async()=>{
   // --- sheet 1: summary
   const ws=sheet(pre+'סיכום',[34,22,6,6,6,6,6,6]);
   title(ws,'פרטי פרויקט',1);
-  table(ws,['נתון','ערך'],[['שם פרויקט',S.project||'–'],['בניין',S.building||'–'],['קומות מעל קרקע',R.N],['סה״כ יח״ד',tn],['Σ שיא ביקוש דירתי [kVA]',r1(tp)],['אזור בקעת הירדן והערבה',S.jordan==='yes'?'כן':'לא'],['גידול שנתי / שנות חישוב','1% / 5 שנים'],['מקדם גידול',+R.gf.toFixed(3)]],{firstRight:true});
+  table(ws,['נתון','ערך'],[['שם פרויקט',S.project||'–'],['בניין',S.building||'–'],['קומות מעל קרקע',R.N],...(R.B?[['קומות מגורים מתחת לכניסה',R.B]]:[]),['סה״כ יח״ד',tn],['Σ שיא ביקוש דירתי [kVA]',r1(tp)],['אזור בקעת הירדן והערבה',S.jordan==='yes'?'כן':'לא'],['גידול שנתי / שנות חישוב','1% / 5 שנים'],['מקדם גידול',+R.gf.toFixed(3)]],{firstRight:true});
   title(ws,`נתוני החלופה – כבל ${an} ממ״ר`,2);
   const sr=[['זרם מרבי לכבל [A]',A.limit],['כבלים נטו (לפי עומס)',A.net],['כבלי ספר',A.spare],['סה״כ כבלים בפיר',A.tot],['קוטר כבל [ס״מ]',A.D],['שיטת מרווח',spName(d.pk)],['מרווח בין כבלים [ס״מ]',A.sp],['מרחק כבל קיצוני לקיר [ס״מ]',A.wall],['½ רדיוס כיפוף [ס״מ]',A.bend/2],['רוחב מחושב לפני עיגול [ס״מ]',r1(A.raw)],['רוחב פיר נדרש [ס״מ]',A.width],['סטטוס',statusTxt(A)]];
   const hi=sr.length-2;
@@ -1283,14 +1312,14 @@ document.getElementById('bXlsx').addEventListener('click',async()=>{
   // --- sheet 4: groups
   const wg=sheet(pre+'מקבצי קומות',[9,12,12,10,11,13,16,4]);
   title(wg,'נתוני הזנה – מקבצי קומות ודירות',7);
-  const gr=[]; S.groups.forEach((g,gi)=>g.types.forEach(t=>{ if(!t.count&&!t.rooms) return; gr.push([gi+1,`${g.from}–${g.to}`,num(t.count),t.rooms?ROOM_LBL[t.rooms]:'–',t.area===''?'–':num(t.area),t.conn?CONN_LBL(t.conn):'–',(()=>{const dm=demand(t.rooms,t.conn); return dm.subst?dm.p+' ✱':dm.p;})()]); }));
+  const gr=[]; S.groups.forEach((g,gi)=>g.types.forEach(t=>{ if(!t.count&&!t.rooms) return; gr.push([gi+1,FLR(g.from,g.to),num(t.count),t.rooms?ROOM_LBL[t.rooms]:'–',t.area===''?'–':num(t.area),t.conn?CONN_LBL(t.conn):'–',(()=>{const dm=demand(t.rooms,t.conn); return dm.subst?dm.p+' ✱':dm.p;})()]); }));
   table(wg,['מקבץ','קומות','דירות בקומה','חדרים','שטח [מ״ר]','גודל חיבור','שיא ביקוש לדירה [kVA]'],gr);
   noteX(wg);
   // --- sheet 5: floors
   const wf=sheet(pre+'פירוט קומות',[10,9,9,14,10,14,4,4]);
   title(wf,'פירוט לפי קומות',8);
   table(wf,['קומה','מקבץ','דירות','Σ שיא ביקוש [kVA]',`כבל ${an}`,`זרם מצטבר ${an} [A]`],
-    [...R.floors].reverse().map(f=>[f.f===0?'0 (קרקע)':f.f,f.g===null?'–':f.g+1,f.subst&&f.n?f.n+' ✱':f.n,r1(f.p),A.assign[f.f].no,r1(A.assign[f.f].i)]),
+    [...R.floors].reverse().map(f=>[FLT(f.f),f.g===null?'–':f.g+1,f.subst&&f.n?f.n+' ✱':f.n,r1(f.p),A.assign[f.f].no,r1(A.assign[f.f].i)]),
     {font:(ri,i)=>i===4?{bold:true,color:{argb:argbCol}}:null});
   noteX(wf);
   });
@@ -1471,7 +1500,7 @@ function recordsToBuildings(recs){
     const nF=r.f2-r.f1+1;
     // count over a floor range: if it is a total (not per floor) spread evenly when divisible
     const per = r.perFloor ? r.count : r.count/nF;
-    for(let f=r.f1;f<=r.f2;f++){ if(f<0) continue; (fm[f]=fm[f]||[]).push({rooms:r.rooms, area:isFinite(r.area)?Math.round(r.area):'', count:per}); } });
+    for(let f=r.f1;f<=r.f2;f++){ if(f<-9) continue; (fm[f]=fm[f]||[]).push({rooms:r.rooms, area:isFinite(r.area)?Math.round(r.area):'', count:per}); } });
   const out=[];
   byB.forEach((fm,name)=>{
     const floors=Object.keys(fm).map(Number).sort((a,b)=>a-b);
@@ -1479,7 +1508,7 @@ function recordsToBuildings(recs){
     const sig={}; floors.forEach(f=>{ const m=new Map(); fm[f].forEach(t=>{ const conn=defaultConn(roomsKey(t.rooms),t.area); const key=roomsKey(t.rooms)+'|'+t.area+'|'+conn; m.set(key,(m.get(key)||0)+t.count); }); fm[f]=[...m.entries()].map(([k,c])=>{ const [rooms,area,conn]=k.split('|'); return {rooms,area,conn,count:Math.round(c*100)/100}; }).sort((a,b)=>a.rooms.localeCompare(b.rooms)||String(a.area).localeCompare(String(b.area))); sig[f]=JSON.stringify(fm[f]); });
     const groups=[]; floors.forEach(f=>{ const g=groups[groups.length-1]; if(g && g.to===f-1 && g.sig===sig[f]) g.to=f; else groups.push({from:f,to:f,sig:sig[f],types:fm[f]}); });
     const units=floors.reduce((s,f)=>s+fm[f].reduce((a,t)=>a+t.count,0),0);
-    out.push({name, floors: floors.length?Math.max(...floors):0, units:Math.round(units), groups:groups.map(g=>({from:g.from,to:g.to,types:g.types.map(t=>({count:t.count,rooms:t.rooms,area:t.area,conn:t.conn,auto:true}))}))});
+    out.push({name, floors: floors.length?Math.max(0,...floors):0, below: floors.length?Math.max(0,-Math.min(...floors)):0, units:Math.round(units), groups:groups.map(g=>({from:g.from,to:g.to,types:g.types.map(t=>({count:t.count,rooms:t.rooms,area:t.area,conn:t.conn,auto:true}))}))});
   });
   return out.sort((a,b)=>String(a.name).localeCompare(String(b.name),'he',{numeric:true}));
 }
@@ -1490,8 +1519,8 @@ function importDialog(blds, fileName){
   const body=dlg.querySelector('.dbody');
   body.innerHTML = `<p style="margin:0 0 10px">בקובץ <b>${esc(fileName)}</b> נמצאו ${blds.length} בניינים. <b>סמן את הבניינים עם מונים בקומות</b> – רק להם ייפתחו לשוניות בטופס ויופקו תוצאות.</p>
    <table><thead><tr><th>מונים בקומות</th><th>בניין</th><th>קומות</th><th>יח״ד</th><th>מקבצים</th><th>פירוט</th></tr></thead><tbody>
-   ${blds.map((b,i)=>`<tr><td><input type="checkbox" data-i="${i}" checked style="width:20px;height:20px"></td><td><b>${esc(b.name)}</b></td><td>0–${b.floors}</td><td>${b.units}</td><td>${b.groups.length}</td>
-     <td style="text-align:right;font-size:12px">${b.groups.map(g=>`${g.from===g.to?'קומה '+g.from:'קומות '+g.from+'–'+g.to}: ${g.types.map(t=>`${t.count}×${ROOM_LBL[t.rooms]} חד׳${t.area?' '+t.area+' מ״ר':''}`).join(', ')}`).join('<br>')}</td></tr>`).join('')}
+   ${blds.map((b,i)=>`<tr><td><input type="checkbox" data-i="${i}" checked style="width:20px;height:20px"></td><td><b>${esc(b.name)}</b></td><td>${b.below?'מינוס '+b.below+' עד '+b.floors:'0–'+b.floors}</td><td>${b.units}</td><td>${b.groups.length}</td>
+     <td style="text-align:right;font-size:12px">${b.groups.map(g=>`${g.from===g.to?'קומה '+FL(g.from):'קומות '+FLR(g.from,g.to)}: ${g.types.map(t=>`${t.count}×${ROOM_LBL[t.rooms]} חד׳${t.area?' '+t.area+' מ״ר':''}`).join(', ')}`).join('<br>')}</td></tr>`).join('')}
    </tbody></table>
    <div class="muted" style="margin-top:8px">גודל החיבור נקבע אוטומטית לפי כללי ברירת המחדל, וניתן לשנות אחרי הקליטה. מומלץ לעבור על המקבצים בכל לשונית.</div>`;
   dlg.style.display='flex';
@@ -1515,7 +1544,7 @@ document.getElementById('fImport').addEventListener('change',async e=>{
     if(!sel||!sel.length) return;
     const proj=PROJ.project||'';
     PROJ.project=proj;
-    PROJ.list=sel.map(b=>{ const st=emptyState(); st.project=proj; st.building=(/^\d+$|^[A-Za-zא-ת]\d*$/.test(b.name)?'בניין ':'')+b.name; st.floors=b.floors; st.groups=b.groups; return st; });
+    PROJ.list=sel.map(b=>{ const st=emptyState(); st.project=proj; st.building=(/^\d+$|^[A-Za-zא-ת]\d*$/.test(b.name)?'בניין ':'')+b.name; st.floors=b.floors; st.below=b.below?String(b.below):''; st.groups=b.groups; return st; });
     PROJ.active=0; S=PROJ.list[0]; fullRender();
   } finally { btn.disabled=false; btn.innerHTML=old; }
 });
